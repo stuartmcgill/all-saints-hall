@@ -32,4 +32,15 @@ class Page extends Model
     public $slugAttributes = [
         'title',
     ];
+
+    public $mediasParams = [
+        'cover' => [
+            'general' => [
+                [
+                    'name' => 'general',
+                    'ratio' => 16 / 9,
+                ],
+            ],
+        ],
+    ];
 }
