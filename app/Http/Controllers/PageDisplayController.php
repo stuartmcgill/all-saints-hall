@@ -3,33 +3,36 @@
 namespace App\Http\Controllers;
 
 use A17\Twill\Facades\TwillAppSettings;
+use App\Models\Page;
 use App\Repositories\PageRepository;
+use CwsDigital\TwillMetadata\Traits\SetsMetadata;
 use Illuminate\Contracts\View\View;
 
 class PageDisplayController extends Controller
 {
-    public function show(string $slug, PageRepository $pageRepository): View
-    {
-        $page = $pageRepository->forSlug($slug);
+    use SetsMetadata;
 
-        if (!$page) {
-            abort(404);
-        }
+    public function home(): View
+    {
+        abort_if(TwillAppSettings::get('homepage.homepage.page')->isEmpty(), 404);
+
+        /** @var Page $page */
+        $page = TwillAppSettings::get('homepage.homepage.page')->first();
+        abort_unless($page->published, 404, 'The home page is not published');
+
+        $this->setMetadata($page);
 
         return view('site.page', ['item' => $page]);
     }
 
-    public function home(): View
+    public function show(string $slug, PageRepository $pageRepository): View
     {
-        if (TwillAppSettings::get('homepage.homepage.page')->isNotEmpty()) {
-            /** @var \App\Models\Page $frontPage */
-            $frontPage = TwillAppSettings::get('homepage.homepage.page')->first();
+        /** @var Page $page */
+        $page = $pageRepository->forSlug($slug);
+        abort_if($page === null, 404);
 
-            if ($frontPage->published) {
-                return view('site.page', ['item' => $frontPage]);
-            }
-        }
+        $this->setMetadata($page);
 
-        abort(404);
+        return view('site.page', ['item' => $page]);
     }
 }

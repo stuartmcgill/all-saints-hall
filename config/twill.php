@@ -18,21 +18,6 @@ return [
                     ],
                 ],
             ],
-        ],
-    ],
-    'dashboard' => [
-        'modules' => [
-            'App\Models\Page' => [
-                'name' => 'pages',
-                'count' => true,
-                'activity' => true,
-                'draft' => true,
-                'search' => true,
-            ],
-        ],
-    ],
-    'settings' => [
-        'crops' => [
             'default_social_image' => [
                 'default' => [
                     [
@@ -44,6 +29,17 @@ return [
                         ],
                     ],
                 ],
+            ],
+        ],
+    ],
+    'dashboard' => [
+        'modules' => [
+            'App\Models\Page' => [
+                'name' => 'pages',
+                'count' => true,
+                'activity' => true,
+                'draft' => true,
+                'search' => true,
             ],
         ],
     ],

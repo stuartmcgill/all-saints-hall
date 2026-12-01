@@ -12,6 +12,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register()
     {
+        TwillAppSettings::registerSettingsGroups(
+            SettingsGroup::make()->name('seo')->label('SEO'),
+        );
     }
 
     public function boot()
