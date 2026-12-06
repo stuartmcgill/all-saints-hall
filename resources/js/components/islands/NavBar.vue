@@ -9,7 +9,9 @@ defineProps({
 <template>
     <Menubar :model="items" breakpoint="1024px" class="w-full"  :pt="{ root: { class: 'lg:justify-center' } }">
         <template #start>
-            <img src="/assets/images/simple-logo.png" alt="Site logo" width="20" height="20">
+            <a href="/">
+                <img src="/assets/images/simple-logo.png" alt="Site logo" width="20" height="20">
+            </a>
         </template>
     </Menubar>
 </template>
