@@ -18,7 +18,7 @@ const model = computed(() =>
         return {
             ...parent,
             items: [
-                { label: `All ${item.label.toLowerCase()}`, url },
+                { label: `All ${item.label.toLowerCase()}`, url, icon: 'oi oi-list' },
                 ...item.items,
             ],
         };

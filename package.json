@@ -17,6 +17,7 @@
     },
     "dependencies": {
         "@openuxkit/themes": "^1.4.1",
+        "@openvue/openicons": "^1.4.0",
         "@openvue/themes": "^1.2.0",
         "@vitejs/plugin-vue": "^6.1.1",
         "openvue": "^1.2.0"
