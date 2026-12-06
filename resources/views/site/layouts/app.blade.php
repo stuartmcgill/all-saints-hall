@@ -48,27 +48,6 @@
   @stack('structured_data')
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden overflow-y-scroll scroll-smooth">
-
-@php
-    $menuItems = [
-        [
-            'url' => 'url1',
-            'label' => 'label1',
-        ],
-        [
-            'url' => 'url2',
-            'label' => 'label2',
-        ],
-    ];
-@endphp
-<div data-island="NavBar" data-props='@json(['items' => $menuItems])'>
-{{--    Fallback code--}}
-    <nav aria-label="Main">
-        @foreach ($menuItems as $item)
-            <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
-        @endforeach
-    </nav>
-</div>
 <x-navbar/>
 <div class="prose app-content">
   @yield('content')

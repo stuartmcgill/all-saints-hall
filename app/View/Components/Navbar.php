@@ -12,20 +12,23 @@ use Illuminate\View\Component;
 class Navbar extends Component
 {
     /**
-     * Create a new component instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
-    /**
      * Get the view / contents that represent the component.
      */
     public function render(): View|Closure|string
     {
-        /** @var MenuItem[] $links */
-        $links = MenuItem::published()->orderBy('position')->get();
+        $menuItems = MenuItem::published()
+            ->orderBy('position')
+            ->get();
+
+        $links = $menuItems->map(function (MenuItem $item) {
+            $page = $item->getRelated('page')->first();
+            $url = $page->getFullUrl();
+
+            return [
+                'label' => $item->title,
+                'url' => $url,
+            ];
+        });
 
         return view('components.navbar', ['links' => $links]);
     }
