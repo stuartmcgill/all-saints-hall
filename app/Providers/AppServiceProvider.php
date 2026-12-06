@@ -23,6 +23,9 @@ class AppServiceProvider extends ServiceProvider
             NavigationLink::make()->forModule('pages')
         );
         TwillNavigation::addLink(
+            NavigationLink::make()->forModule('rooms')
+        );
+        TwillNavigation::addLink(
             NavigationLink::make()->forModule('menuItems')->title('Menu')
         );
         TwillAppSettings::registerSettingsGroup(
