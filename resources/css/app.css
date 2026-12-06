@@ -97,6 +97,10 @@ html {
     @apply text-2xl font-bold tracking-tight text-gray-900;
 }
 
-.app-section {
+.app-page-heading {
     @apply px-2 sm:px-4 md:px-8;
+}
+
+.app-section {
+    @apply px-2 sm:px-4 md:px-8 pb-4 sm:pb-8 lg:pb-12;
 }

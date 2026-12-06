@@ -48,10 +48,10 @@
   @stack('structured_data')
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden overflow-y-scroll scroll-smooth">
-<x-navbar/>
-<div class="prose app-content">
-  @yield('content')
-</div>
+    <x-navbar/>
+    <div class="mx-auto prose app-content">
+        @yield('content')
+    </div>
 <x-footer/>
 @stack('scripts')
 </body>

@@ -8,6 +8,13 @@ export default {
   ],
   theme: {
     extend: {
+        typography: {
+            DEFAULT: {
+                css: {
+                    maxWidth: '100ch',
+                }
+            }
+        },
         colors: {
             primary: {
                 50:  '#fbf4f3',

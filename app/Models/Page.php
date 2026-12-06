@@ -35,11 +35,11 @@ class Page extends Model
 
     public $mediasParams = [
         'cover' => [
-            'general' => [
-                [
-                    'name' => 'general',
-                    'ratio' => 16 / 9,
-                ],
+            'default' => [
+                ['name' => 'default', 'ratio' => 16 / 9],
+            ],
+            'mobile' => [
+                ['name' => 'mobile', 'ratio' => 4 / 3],
             ],
         ],
     ];
