@@ -1,4 +1,4 @@
-<footer class="w-full mx-auto mt-auto text-white bg-primary-700">
+<footer class="w-full mx-auto mt-auto text-white bg-secondary-700">
     <div class="p-4 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <x-footer-navbar />
         <span id="copyright" class="text-sm sm:text-center"/>
