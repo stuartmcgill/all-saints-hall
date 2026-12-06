@@ -1,5 +1,5 @@
-@twillBlockTitle('Video link')
-@twillBlockIcon('video')
+@twillBlockTitle('Embedded link (iframe)')
+@twillBlockIcon('location')
 @twillBlockGroup('app')
 
 @twillBlockValidationRules([
@@ -16,7 +16,7 @@
 
 <x-twill::input
     name="embeddedText"
-    label="Copy the embed video HTML here"
+    label="Copy the embed HTML here"
     :required="true"
     type="text"
     placeholder='e.g. <iframe width="560" height="315" src="https://www...</iframe>'
