@@ -86,7 +86,7 @@ html {
 }
 
 .app-button {
-    @apply inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary-600 rounded-lg hover:bg-primary-500 focus:ring-4 focus:outline-none focus:ring-primary-300;
+    @apply inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-secondary-600 rounded-lg hover:bg-secondary-500 focus:ring-4 focus:outline-none focus:ring-secondary-300;
 }
 
 .app-card {

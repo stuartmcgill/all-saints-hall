@@ -17,4 +17,4 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageDisplayController::class, 'home'])->name('frontend.home');
 Route::get('{slug}', [PageDisplayController::class, 'show'])->name('frontend.page');
-Route::get('/room/{slug}', [RoomDisplayController::class, 'show'])->name('frontend.room');
+Route::get('/rooms/{slug}', [RoomDisplayController::class, 'show'])->name('frontend.room');
