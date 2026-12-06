@@ -10,7 +10,7 @@ html {
     @apply text-base leading-relaxed text-gray-800;
 
     h1, h2, h3, h4, h5 {
-        @apply text-red-800
+        @apply text-primary-800
     }
 
     h1 {
@@ -34,7 +34,7 @@ html {
     }
 
     a:not(.app-card) {
-        @apply text-red-700 hover:text-red-500 underline;
+        @apply text-primary-700 hover:text-primary-500 underline;
     }
 
     a:is(.app-card) {
@@ -54,11 +54,11 @@ html {
     }
 
     li::marker {
-        @apply text-red-700
+        @apply text-primary-700
     }
 
     blockquote {
-        @apply border-l-4 border-red-100 pl-4 italic text-red-600 my-4;
+        @apply border-l-4 border-primary-100 pl-4 italic text-primary-600 my-4;
     }
 }
 
@@ -86,11 +86,11 @@ html {
 }
 
 .app-button {
-    @apply inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-500 focus:ring-4 focus:outline-none focus:ring-red-300;
+    @apply inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary-600 rounded-lg hover:bg-primary-500 focus:ring-4 focus:outline-none focus:ring-primary-300;
 }
 
 .app-card {
-    @apply bg-white border border-red-100 rounded-lg shadow-sm hover:bg-red-50 hover:border-red-200;
+    @apply bg-white border border-primary-100 rounded-lg shadow-sm hover:bg-primary-50 hover:border-primary-200;
 }
 
 .app-card-heading {
