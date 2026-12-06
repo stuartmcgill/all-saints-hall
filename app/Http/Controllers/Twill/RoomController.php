@@ -22,7 +22,7 @@ class RoomController extends BaseModuleController
      */
     protected function setUpController(): void
     {
-        $this->setPermalinkBase('');
+        $this->setPermalinkBase('rooms');
         $this->withoutLanguageInPermalink();
         $this->enableReorder();
     }
