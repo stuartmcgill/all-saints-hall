@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import 'flowbite';
-
 html {
     @apply scroll-smooth;
 }
