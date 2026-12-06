@@ -1,6 +1,3 @@
-// import './bootstrap'
-//import 'flowbite'
-
 import { createIsland } from './createIsland';
 
 const islands = import.meta.glob('./components/islands/*.vue');
