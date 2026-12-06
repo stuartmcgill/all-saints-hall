@@ -35,7 +35,6 @@ const pt = {
         ],
     },
 
-    // Desktop: transparent bar. Mobile: solid panel that opens ABOVE the button.
     rootList: {
         class: [
             'lg:!bg-transparent',
@@ -58,12 +57,11 @@ const pt = {
     itemIcon: { class: '!text-white/70' },
     submenuIcon: { class: '!text-white/70' },
 
-    // Desktop dropdown: opens above the parent. On mobile it stays inline inside the panel.
     submenu: {
         class: [
             'lg:top-auto lg:bottom-full lg:mb-1',
             'lg:!bg-neutral-900 lg:!border lg:!border-white/10',
-            'max-lg:!bg-transparent',
+            'max-lg:!bg-transparent max-lg:!w-full max-lg:!static',
             '!text-white',
         ],
     },
