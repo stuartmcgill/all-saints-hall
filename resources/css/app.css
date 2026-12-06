@@ -97,7 +97,7 @@ html {
     @apply text-2xl font-bold tracking-tight text-gray-900;
 }
 
-.app-page-heading {
+.app-indented {
     @apply px-2 sm:px-4 md:px-8;
 }
 

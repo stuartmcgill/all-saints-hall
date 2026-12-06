@@ -4,7 +4,7 @@
 
 @section('content')
     <div>
-        <h1 class="app-page-heading">{{ $item->description }}</h1>
+        <h1 class="app-indented">{{ $item->description }}</h1>
         <x-twill-image :item="$item" class="rounded-b-none rounded-t-lg"/>
         {!! $item->renderBlocks() !!}
     </div>
