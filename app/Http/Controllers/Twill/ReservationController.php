@@ -13,6 +13,7 @@ use A17\Twill\Services\Forms\Form;
 use A17\Twill\Services\Listings\Columns\Text;
 use A17\Twill\Services\Listings\TableColumns;
 use App\Models\Room;
+use Illuminate\Support\Carbon;
 
 class ReservationController extends BaseModuleController
 {
@@ -42,6 +43,25 @@ class ReservationController extends BaseModuleController
      */
     public function getForm(TwillModelContract $model): Form
     {
+        // Only apply defaults when creating a new reservation.
+        if (! $model->exists) {
+            $roomId = request()->query('room_id');
+            $startsAt = request()->query('starts_at');
+            $endsAt = request()->query('ends_at');
+
+            if ($roomId) {
+                $model->room_id = (int) $roomId;
+            }
+
+            if ($startsAt) {
+                $model->starts_at = Carbon::parse($startsAt, 'Europe/London');
+            }
+
+            if ($endsAt) {
+                $model->ends_at = Carbon::parse($endsAt, 'Europe/London');
+            }
+        }
+
         $form = parent::getForm($model);
 
         foreach ($this->reservationFields() as $field) {
