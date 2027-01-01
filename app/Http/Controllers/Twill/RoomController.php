@@ -8,8 +8,10 @@ use A17\Twill\Http\Controllers\Admin\ModuleController as BaseModuleController;
 use A17\Twill\Models\Contracts\TwillModelContract;
 use A17\Twill\Services\Forms\Fields\BlockEditor;
 use A17\Twill\Services\Forms\Fields\Checkbox;
+use A17\Twill\Services\Forms\Fields\Color;
 use A17\Twill\Services\Forms\Fields\Input;
 use A17\Twill\Services\Forms\Fields\Medias;
+use A17\Twill\Services\Forms\Fields\Select;
 use A17\Twill\Services\Forms\Fields\Wysiwyg;
 use A17\Twill\Services\Forms\Form;
 use A17\Twill\Services\Listings\Columns\Text;
@@ -46,6 +48,14 @@ class RoomController extends BaseModuleController
 
         $form->add(
             Checkbox::make()->name('available')
+        );
+
+        $form->add(
+            Select::make()->options(['ground', 'first'])->name('floor')
+        );
+
+        $form->add(
+            Color::make()->name('calendar_colour')->label('Calendar colour')
         );
 
         $form->add(
