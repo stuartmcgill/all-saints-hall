@@ -13,7 +13,6 @@ use A17\Twill\Services\Forms\Form;
 use A17\Twill\Services\Listings\Columns\Text;
 use A17\Twill\Services\Listings\TableColumns;
 use App\Models\Room;
-use Illuminate\Support\Carbon;
 
 class ReservationController extends BaseModuleController
 {
@@ -33,35 +32,15 @@ class ReservationController extends BaseModuleController
             Input::make()
                 ->name('title')
                 ->label('Title')
-                ->translatable()
                 ->required(),
         ], $this->reservationFields()));
     }
 
     /**
-     * Standard Twill edit form.
+     * Standard Twill edit and create form.
      */
     public function getForm(TwillModelContract $model): Form
     {
-        // Only apply defaults when creating a new reservation.
-        if (! $model->exists) {
-            $roomId = request()->query('room_id');
-            $startsAt = request()->query('starts_at');
-            $endsAt = request()->query('ends_at');
-
-            if ($roomId) {
-                $model->room_id = (int) $roomId;
-            }
-
-            if ($startsAt) {
-                $model->starts_at = Carbon::parse($startsAt, 'Europe/London');
-            }
-
-            if ($endsAt) {
-                $model->ends_at = Carbon::parse($endsAt, 'Europe/London');
-            }
-        }
-
         $form = parent::getForm($model);
 
         foreach ($this->reservationFields() as $field) {
@@ -71,18 +50,23 @@ class ReservationController extends BaseModuleController
         return $form;
     }
 
+    /**
+     * Additional index table columns.
+     */
     protected function additionalIndexTableColumns(): TableColumns
     {
         $table = parent::additionalIndexTableColumns();
 
         $table->add(
-            Text::make()
-                ->field('description')
+            Text::make()->field('description')
         );
 
         return $table;
     }
 
+    /**
+     * Reservation-specific form fields.
+     */
     private function reservationFields(): array
     {
         $rooms = Room::orderBy('position')
@@ -95,9 +79,11 @@ class ReservationController extends BaseModuleController
 
         return [
             Input::make()
-                ->name('description')
-                ->label('Description')
-                ->translatable(),
+                ->name('title')
+                ->required(),
+
+            Input::make()
+                ->name('description'),
 
             Select::make()
                 ->name('room_id')

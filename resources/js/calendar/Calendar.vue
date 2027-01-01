@@ -70,36 +70,33 @@ const options = {
     },
 
     dateClick: (info: any) => {
-        // A room must be selected before creating a reservation.
         if (roomId.value === null) {
             return;
         }
 
         const start = new Date(info.date);
 
-        // Month view clicks have no time, so default to 09:00.
+        // Month view: default to 09:00.
         if (info.allDay) {
             start.setHours(9, 0, 0, 0);
         }
 
-        // Default duration: one hour.
         const end = new Date(start);
         end.setHours(end.getHours() + 1);
 
-        // Format using local calendar time, not UTC.
         const formatDateTime = (date: Date) => {
-            const pad = (value: number) => String(value).padStart(2, '0');
+            const pad = (n: number) => String(n).padStart(2, '0');
 
             return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
         };
 
-        const q = new URLSearchParams({
-            room_id: String(roomId.value),
-            starts_at: formatDateTime(start),
-            ends_at: formatDateTime(end),
-        });
+        const url = new URL(props.urls.create, window.location.origin);
 
-        location.href = `${props.urls.create}?${q}`;
+        url.searchParams.set('room_id', String(roomId.value));
+        url.searchParams.set('starts_at', formatDateTime(start));
+        url.searchParams.set('ends_at', formatDateTime(end));
+
+        window.location.href = url.toString();
     },
 };
 </script>

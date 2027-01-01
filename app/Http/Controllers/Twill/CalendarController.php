@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Twill;
 
 use App\Http\Controllers\Controller;
+use App\Models\Reservation;
 use App\Models\Room;
 use App\Repositories\RoomRepository;
 use App\Support\Occurrences;
@@ -16,10 +17,29 @@ class CalendarController extends Controller
         return $this->page('calendar');
     }
 
-    public function create()
+    public function create(Request $request)
     {
+        $data = $request->validate([
+            'room_id' => ['required', 'exists:rooms,id'],
+            'starts_at' => ['required', 'date'],
+            'ends_at' => ['required', 'date', 'after:starts_at'],
+        ]);
+
+        $reservation = new Reservation();
+
+        $reservation->room_id = $data['room_id'];
+        $reservation->starts_at = Carbon::parse($data['starts_at']);
+        $reservation->ends_at = Carbon::parse($data['ends_at']);
+        $reservation->timezone = 'Europe/London';
+        $reservation->published = false;
+
+        // Twill translatable attribute.
+        //$reservation->title = 'New reservation';
+
+        $reservation->save();
+
         return redirect()->to(
-            moduleRoute('reservations', '', 'create')
+            moduleRoute('reservations', '', 'edit', [$reservation->id])
         );
     }
 

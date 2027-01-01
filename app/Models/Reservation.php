@@ -7,12 +7,11 @@ namespace App\Models;
 use A17\Twill\Models\Behaviors\HasFiles;
 use A17\Twill\Models\Behaviors\HasMedias;
 use A17\Twill\Models\Behaviors\HasRevisions;
-use A17\Twill\Models\Behaviors\HasTranslation;
 use A17\Twill\Models\Model;
 
 class Reservation extends Model
 {
-    use HasFiles, HasMedias, HasRevisions, HasTranslation;
+    use HasFiles, HasMedias, HasRevisions;
 
     protected $fillable = ['published', 'title', 'description', 'room_id', 'starts_at', 'ends_at',
         'timezone', 'rrule', 'recurrence_ends_at', 'exdates', 'parent_id', 'original_starts_at'];
