@@ -13,10 +13,12 @@ TwillRoutes::module('menuItems');
 
 TwillRoutes::module('reservations');
 
-Route::controller(CalendarController::class)->prefix('calendar')->name('calendar.')->group(function () {
-    Route::get('/', 'index')->name('index');
-    Route::get('/new', 'create')->name('create');
-    Route::get('/events', 'events')->name('events');
-    Route::get('/kitchen', 'kitchen')->name('kitchen');
-    Route::post('/', 'store')->name('store');
-});
+Route::controller(CalendarController::class)
+    ->prefix('calendar')
+    ->name('calendar.')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/new', 'create')->name('create');
+        Route::get('/events', 'events')->name('events');
+        Route::get('/kitchen', 'kitchen')->name('kitchen');
+    });
