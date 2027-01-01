@@ -9,7 +9,7 @@ import '@fullcalendar/vue3/skeleton.css';
 import '@fullcalendar/vue3/themes/monarch/theme.css';
 import '@fullcalendar/vue3/themes/monarch/palettes/green.css';
 
-const props = defineProps<{ rooms: { id: number; title: string }[]; urls: Record<string, string> }>();
+const props = defineProps<{ rooms: { id: number; title: string; calendar_colour: string }[]; urls: Record<string, string> }>();
 
 const query = new URLSearchParams(location.search);
 const roomId = ref(Number(query.get('room')) || props.rooms[0]?.id);
@@ -47,13 +47,13 @@ const options = {
 <template>
     <div role="group" aria-label="Room" class="rooms">
         <button v-for="room in rooms" :key="room.id" type="button"
-            :aria-pressed="room.id === roomId" @click="selectRoom(room.id)">{{ room.title }}</button>
+            :aria-pressed="room.id === roomId" :style="{ backgroundColor: room.calendar_colour, opacity: room.id === roomId ? 1 : 0.55 }" @click="selectRoom(room.id)">{{ room.title }}</button>
     </div>
     <FullCalendar ref="calendar" :options="options" />
 </template>
 
 <style scoped>
 .rooms { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
-.rooms button { padding: 8px 16px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
-.rooms button[aria-pressed='true'] { background: #262626; color: #fff; border-color: #262626; }
+.rooms button { padding: 8px 16px; color: white; border: 1px solid #ccc; cursor: pointer; }
+.rooms button[aria-pressed='true'] { border-color: #262626;  }
 </style>

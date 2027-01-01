@@ -3,14 +3,11 @@
 namespace App\Http\Controllers\Twill;
 
 use App\Http\Controllers\Controller;
-use App\Models\Reservation;
 use App\Models\Room;
 use App\Repositories\RoomRepository;
 use App\Support\Occurrences;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 
 class CalendarController extends Controller
 {
@@ -56,13 +53,6 @@ class CalendarController extends Controller
                 'end' => $o['end']->format('Y-m-d\TH:i:s'),
                 'url' => moduleRoute('reservations', '', 'edit', [$o['reservation']->id]),
             ]);
-    }
-
-    public function kitchen(Request $request)
-    {
-        $data = $request->validate($this->timeRules());
-
-        return ['available' => $this->isFree($this->kitchenId(), $this->slots($data))];
     }
 
     private function kitchenId(): int
