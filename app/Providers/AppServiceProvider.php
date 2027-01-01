@@ -32,6 +32,10 @@ class AppServiceProvider extends ServiceProvider
             NavigationLink::make()->forModule('reservations')
         );
 
+        TwillNavigation::addLink(
+            NavigationLink::make()->forRoute('twill.calendar.index')->title('Calendar')
+        );
+
         TwillAppSettings::registerSettingsGroup(
             SettingsGroup::make()->name('homepage')->label('Homepage')
         );
