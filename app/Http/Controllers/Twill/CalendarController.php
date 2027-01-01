@@ -62,17 +62,29 @@ class CalendarController extends Controller
 
     public function events(Request $request)
     {
-        $data = $request->validate(['room' => 'required|exists:rooms,id', 'start' => 'required|date', 'end' => 'required|date']);
+        $data = $request->validate([
+            'room' => ['nullable', 'exists:rooms,id'],
+            'start' => ['required', 'date'],
+            'end' => ['required', 'date'],
+        ]);
+
         // Drop the browser's UTC offset: bookings are stored as wall-clock time
         $local = fn ($v) => Carbon::parse(substr($v, 0, 19));
 
         return collect(Occurrences::between($data['room'], $local($data['start']), $local($data['end'])))
-            ->map(fn ($o) => [
-                'title' => $o['reservation']->title,
-                'start' => $o['start']->format('Y-m-d\TH:i:s'),
-                'end' => $o['end']->format('Y-m-d\TH:i:s'),
-                'url' => moduleRoute('reservations', '', 'edit', [$o['reservation']->id]),
-            ]);
+            ->map(function ($o) {
+                $reservation = $o['reservation'];
+                $room = $reservation->room;
+
+                return [
+                    'title' => $reservation->title,
+                    'start' => $o['start']->format('Y-m-d\TH:i:s'),
+                    'end' => $o['end']->format('Y-m-d\TH:i:s'),
+                    'url' => moduleRoute('reservations', '', 'edit', [$reservation->id]),
+                    'color' => $room->calendar_colour,
+                    'contrastColor' => 'white',
+                ];
+            });
     }
 
     private function kitchenId(): int

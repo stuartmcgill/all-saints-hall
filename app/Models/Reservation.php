@@ -8,6 +8,7 @@ use A17\Twill\Models\Behaviors\HasFiles;
 use A17\Twill\Models\Behaviors\HasMedias;
 use A17\Twill\Models\Behaviors\HasRevisions;
 use A17\Twill\Models\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Reservation extends Model
 {
@@ -19,4 +20,8 @@ class Reservation extends Model
     protected $casts = ['starts_at' => 'datetime', 'ends_at' => 'datetime',
         'recurrence_ends_at' => 'datetime', 'original_starts_at' => 'datetime', 'exdates' => 'array'];
 
+    public function room(): BelongsTo
+    {
+        return $this->belongsTo(Room::class);
+    }
 }
