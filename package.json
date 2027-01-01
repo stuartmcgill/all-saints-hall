@@ -16,10 +16,12 @@
         "vite": "^8.0.8"
     },
     "dependencies": {
+        "@fullcalendar/vue3": "^7.2.0",
         "@openuxkit/themes": "^1.4.1",
         "@openvue/openicons": "^1.4.0",
         "@openvue/themes": "^1.2.0",
         "@vitejs/plugin-vue": "^6.1.1",
-        "openvue": "^1.2.0"
+        "openvue": "^1.2.0",
+        "temporal-polyfill": "^1.0.9"
     }
 }
