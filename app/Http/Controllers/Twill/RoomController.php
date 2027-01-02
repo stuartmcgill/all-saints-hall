@@ -50,8 +50,19 @@ class RoomController extends BaseModuleController
             Checkbox::make()->name('available')
         );
 
+        $floorOptions = [
+            [
+                'value' => 0,
+                'label' => 'Ground',
+            ],
+            [
+                'value' => 1,
+                'label' => 'First',
+            ],
+        ];
+
         $form->add(
-            Select::make()->options(['ground', 'first'])->name('floor')
+            Select::make()->options($floorOptions)->name('floor')
         );
 
         $form->add(
