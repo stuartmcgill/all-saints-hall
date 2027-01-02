@@ -61,6 +61,14 @@ class ReservationController extends BaseModuleController
             Text::make()->field('description')
         );
 
+        $table->add(
+            Text::make()->field('starts_at')->title('Starts at')->sortable()
+        );
+
+        $table->add(
+            Text::make()->field('ends_at')->title('Ends at')->sortable()
+        );
+
         return $table;
     }
 
