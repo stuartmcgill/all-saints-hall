@@ -16,7 +16,7 @@ return new class extends Migration
             $table->text('description')->nullable();
         });
 
-        Schema::drop('reservation_translations');
+        Schema::dropIfExists('reservation_translations');
     }
 
     /**

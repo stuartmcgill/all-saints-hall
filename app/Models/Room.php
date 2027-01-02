@@ -25,6 +25,7 @@ class Room extends Model implements Sortable
         'floor',
         'calendar_colour',
         'available',
+        'direct_booking_allowed',
         'features',
         'position',
     ];

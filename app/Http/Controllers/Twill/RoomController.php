@@ -50,6 +50,10 @@ class RoomController extends BaseModuleController
             Checkbox::make()->name('available')
         );
 
+        $form->add(
+            Checkbox::make()->name('direct_booking_allowed')->label('Direct booking allowed')
+        );
+
         $floorOptions = [
             [
                 'value' => 0,
